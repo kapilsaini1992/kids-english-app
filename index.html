@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids English Speaking App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff7d6,#d9f7ff);color:#222}
+.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#fff;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #0002;text-align:center}
+h1{font-size:21px;color:#6a1b9a;margin:6px}h2{color:#1565c0}.addr{font-size:13px;color:#555}
+input,select{width:100%;padding:14px;margin:7px 0;border:2px solid #ddd;border-radius:14px;font-size:17px}
+button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:16px;font-size:18px;font-weight:bold;background:#ff9800;color:#fff;cursor:pointer}
+.blue{background:#2196f3}.green{background:#4caf50}.purple{background:#9c27b0}.grey{background:#607d8b}
+.big{font-size:42px}.word{font-size:34px;font-weight:bold;color:#d84315}.mean{font-size:19px;color:#444}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{background:#e3f2fd;color:#111}
+.hidden{display:none}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #eee;text-align:left}
+</style></head><body><div class="wrap">
+<div class="card"><div class="big">🎓🗣️</div><h1>SHREE AGARWAL SAMAJ PRABHATIDEVI PRASADILAL PUBLIC SCHOOL</h1>
+<div class="addr">KHODA GANESH JI ROAD, MADANGANJ KISHANGARH</div><h2>Kids English Speaking App</h2>
+<div>Nursery to Class 10</div></div>
+
+<div id="loginBox" class="card">
+<h2>🧒 Bachcha Login</h2>
+<input id="name" placeholder="Bachche ka naam">
+<input id="mobile" type="tel" maxlength="10" placeholder="10-digit mobile number">
+<select id="cls"><option>Nursery</option><option>KG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+<select id="avatar"><option>🦁</option><option>🐰</option><option>🐼</option><option>🦋</option><option>🚀</option><option>🌈</option></select>
+<button onclick="studentLogin()">Bachcha Login 🚀</button>
+<hr><h2>👩‍🏫 Teacher Login</h2>
+<input id="tid" placeholder="Teacher ID"><input id="tpass" type="password" placeholder="Password">
+<button class="purple" onclick="teacherLogin()">Teacher Login</button>
+<p id="msg" style="color:red;font-weight:bold"></p></div>
+
+<div id="dash" class="hidden">
+<div class="card"><div class="big" id="ava"></div><h2 id="hello"></h2><div id="info"></div>
+<div class="grid"><button class="blue" onclick="show('talk')">🎤 Speaking</button>
+<button class="green" onclick="startGame()">🎮 Game</button>
+<button class="purple" onclick="showRank()">🏆 Rank</button>
+<button class="grey" onclick="showAnalysis()">📊 Analysis</button></div>
+<button onclick="logout()">Logout</button></div>
+
+<div id="talk" class="card hidden"><h2>🎤 Suno aur Bolo</h2><div class="word" id="q"></div><div class="mean" id="qm"></div>
+<button class="blue" onclick="speak(current.en)">🔊 Suno</button>
+<button class="green" onclick="listen()">🎤 Mic Dabakar Bolo</button>
+<button onclick="nextQ()">Next ➡️</button><p id="result"></p></div>
+
+<div id="game" class="card hidden"><h2>🎮 Listen & Tap Game</h2><p>Suno aur sahi jawab chuno</p>
+<button class="blue" onclick="speak(gameQ.en)">🔊 Suno</button><div class="grid" id="opts"></div><p id="gres"></p></div>
+
+<div id="rank" class="card hidden"><h2>🏆 Rank</h2><div id="rankList"></div></div>
+<div id="analysis" class="card hidden"><h2>📊 Meri Analysis</h2><div id="ana"></div></div>
+</div>
+
+<div id="teacher" class="card hidden"><h2>👩‍🏫 Teacher Dashboard</h2><div id="tlist"></div>
+<button onclick="logout()">Logout</button></div>
+</div>
+<script>
+const DATA={
+"Nursery":[["Apple","Seb 🍎"],["Ball","Gend ⚽"],["Cat","Billi 🐱"],["Dog","Kutta 🐶"],["Red","Laal 🔴"],["Blue","Neela 🔵"],["Mango","Aam 🥭"],["Book","Kitab 📚"]],
+"KG":[["Good morning","Suprabhat"],["Thank you","Dhanyavaad"],["My name is","Mera naam hai"],["I am happy","Main khush hoon"],["Sit down","Baith jao"],["Stand up","Khade ho jao"],["Open your book","Apni kitab kholo"],["Close your book","Apni kitab band karo"]],
+"Class 1":[["May I come in?","Kya main andar aa sakta hoon?"],["I like mango","Mujhe aam pasand hai"],["This is my book","Ye meri kitab hai"],["I am a good student","Main achha student hoon"],["Please help me","Kripya meri madad karo"],["I have done my homework","Maine homework kar liya"]],
+"Class 2":[["May I go to drink water?","Kya main paani peene ja sakta hoon?"],["I do not understand","Mujhe samajh nahi aaya"],["Please repeat it","Kripya dobara boliye"],["My school is very big","Mera school bahut bada hai"],["I come to school daily","Main roz school aata hoon"]],
+"Class 3":[["What is your school name?","Tumhare school ka naam kya hai?"],["My school name is Shree Agarwal Samaj Public School","Mere school ka naam..."],["Why were you absent yesterday?","Kal tum absent kyun the?"],["I was absent because I was ill","Main bimar tha isliye absent tha"],["Please speak slowly","Kripya dheere boliye"]],
+"Class 4":[["I want to speak English fluently","Main English achhe se bolna chahta hoon"],["We should keep our classroom clean","Humein class saaf rakhni chahiye"],["Can you explain this question again?","Kya aap ye sawal dobara samjha sakte hain?"],["I will complete my work on time","Main apna kaam samay par pura karunga"]],
+"Class 5":[["English helps us talk to people everywhere","English humein har jagah baat karne me madad karti hai"],["We must respect our teachers and parents","Humein teachers aur parents ka samman karna chahiye"],["I practise speaking English every day","Main roz English bolne ki practice karta hoon"],["Hard work is the key to success","Mehnat safalta ki kunji hai"]],
+"Class 6":[["Could you please explain this chapter once more?","Kya aap ye chapter ek baar aur samjha sakte hain?"],["I have completed my science project","Maine apna science project pura kar liya hai"],["We should save water and plant more trees","Humein paani bachana aur zyada ped lagane chahiye"],["What are your hobbies?","Tumhare shauk kya hain?"]],
+"Class 7":[["In my opinion, mobile phones should be used wisely","Meri raay me mobile ka sahi upyog hona chahiye"],["I was preparing for my examination yesterday","Main kal pariksha ki taiyari kar raha tha"],["Discipline is very important in student life","Student life me anushasan bahut zaruri hai"]],
+"Class 8":[["If we work together, we can achieve our goal","Agar hum saath kaam karein to lakshya pa sakte hain"],["I would like to participate in the debate competition","Main vaad-vivaad pratiyogita me bhag lena chahta hoon"],["Reading improves our vocabulary and confidence","Padhne se shabdawali aur aatmavishwas badhta hai"]],
+"Class 9":[["Education is the most powerful weapon to change the world","Shiksha duniya badalne ka sabse shaktishali hathiyar hai"],["I have been learning English since my childhood","Main bachpan se English seekh raha hoon"],["We must protect our environment for future generations","Humein aane wali peedhiyon ke liye paryavaran bachana chahiye"]],
+"Class 10":[["I am confident that I will do well in my board examination","Mujhe vishwas hai main board pariksha me achha karunga"],["Success comes to those who never give up","Safalta unhe milti hai jo haar nahi maante"],["Time management is essential for board students","Board students ke liye samay ka sahi upyog zaruri hai"]]};
+let db=JSON.parse(localStorage.getItem("kidsEnglishDB")||"{}"), me=null,current=null,gameQ=null,qi=0;
+function save(){localStorage.setItem("kidsEnglishDB",JSON.stringify(db))}
+function studentLogin(){let n=nameEl().value.trim(),m=document.getElementById("mobile").value.trim(),c=document.getElementById("cls").value,a=document.getElementById("avatar").value;
+if(!/^[0-9]{10}$/.test(m)){msg("Sahi 10-digit mobile number daalo");return}
+if(!db[m]){if(!n){msg("Pehli baar naam bhi daalo");return}db[m]={name:n,mobile:m,cls:c,avatar:a,points:0,correct:0,total:0}}
+me=db[m];save();openDash()}
+function nameEl(){return document.getElementById("name")}
+function msg(t){document.getElementById("msg").textContent=t}
+function teacherLogin(){if(document.getElementById("tid").value==="7340010601"&&document.getElementById("tpass").value==="SASPDPL1"){
+document.getElementById("loginBox").classList.add("hidden");document.getElementById("teacher").classList.remove("hidden");
+let rows=Object.values(db).sort((a,b)=>b.points-a.points).map((s,i)=>`<tr><td>${i+1}</td><td>${s.avatar} ${s.name}</td><td>${s.cls}</td><td>${s.mobile}</td><td>${s.points}</td><td>${s.total?Math.round(s.correct*100/s.total):0}%</td></tr>`).join("");
+document.getElementById("tlist").innerHTML=rows?`<table><tr><th>Rank</th><th>Name</th><th>Class</th><th>Mobile</th><th>Points</th><th>Accuracy</th></tr>${rows}</table>`:"Abhi koi student login nahi hua hai."}
+else msg("Teacher ID ya password galat hai")}
+function openDash(){document.getElementById("loginBox").classList.add("hidden");document.getElementById("dash").classList.remove("hidden");
+document.getElementById("ava").textContent=me.avatar;document.getElementById("hello").textContent="Hello, "+me.name+" 👋";
+document.getElementById("info").textContent=me.cls+" | Mobile: "+me.mobile+" | ⭐ Points: "+me.points;nextQ()}
+function items(){return DATA[me.cls]}
+function nextQ(){let it=items();let x=it[qi++%it.length];current={en:x[0],hi:x[1]};
+document.getElementById("q").textContent=current.en;document.getElementById("qm").textContent=current.hi;document.getElementById("result").textContent=""}
+function show(id){["talk","game","rank","analysis"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=.85;speechSynthesis.speak(u)}
+function clean(s){return s.toLowerCase().replace(/[^a-z ]/g,"").trim()}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){document.getElementById("result").textContent="Is browser me mic nahi chalega, Chrome use karo.";return}
+let r=new R();r.lang="en-IN";r.onresult=e=>{let said=e.results[0][0].transcript;me.total++;
+if(clean(said)===clean(current.en)||clean(current.en).includes(clean(said))&&clean(said).length>2){me.correct++;me.points+=10;document.getElementById("result").textContent="🎉 Bahut badhiya! +10 points. Tumne bola: "+said}
+else document.getElementById("result").textContent="Phir try karo. Tumne bola: "+said;save();openInfo()};r.start()}
+function openInfo(){document.getElementById("info").textContent=me.cls+" | Mobile: "+me.mobile+" | ⭐ Points: "+me.points}
+function startGame(){show("game");let it=[...items()].sort(()=>Math.random()-.5);gameQ={en:it[0][0]};
+document.getElementById("opts").innerHTML=it.slice(0,4).sort(()=>Math.random()-.5).map(x=>`<button class="opt" onclick="answerGame('${x[0].replace(/'/g,"")}')">${x[0]}</button>`).join("");
+document.getElementById("gres").textContent="";speak(gameQ.en)}
+function answerGame(x){me.total++;if(x===gameQ.en){me.correct++;me.points+=10;document.getElementById("gres").textContent="🎉 Sahi jawab! +10 points"}
+else document.getElementById("gres").textContent="Galat, sahi jawab tha: "+gameQ.en;save();openInfo();setTimeout(startGame,1600)}
+function showRank(){show("rank");let rows=Object.values(db).filter(s=>s.cls===me.cls).sort((a,b)=>b.points-a.points)
+.map((s,i)=>`<tr><td>${i+1}</td><td>${s.avatar} ${s.name}</td><td>${s.points} ⭐</td></tr>`).join("");
+document.getElementById("rankList").innerHTML=`<p>${me.cls} ki rank</p><table>${rows}</table>`}
+function showAnalysis(){show("analysis");document.getElementById("ana").innerHTML=
+`<p>⭐ Total Points: <b>${me.points}</b></p><p>✅ Sahi Jawab: <b>${me.correct}</b></p><p>📝 Total Try: <b>${me.total}</b></p><p>🎯 Accuracy: <b>${me.total?Math.round(me.correct*100/me.total):0}%</b></p>`}
+function logout(){location.reload()}
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== APNA FIREBASE CONFIG YAHAN DAALO =====
+const firebaseConfig={apiKey:"AIzaSyCT8Zi_COnK3HX8BKoUJDRvO83L_m5tXa0",authDomain:"kids-english-app-fb771.firebaseapp.com",projectId:"kids-english-app-fb771",storageBucket:"kids-english-app-fb771.firebasestorage.app",messagingSenderId:"786687096526",appId:"1:786687096526:web:80a92dafbbfc229eb4429f",measurementId:"G-ESGLX8KK30"};
+let cloud=null;
+try{if(!firebaseConfig.apiKey.includes("YAHAN")){firebase.initializeApp(firebaseConfig);cloud=firebase.firestore();console.log("Cloud connected")}}catch(e){console.log(e)}
+async function cloudSave(student){if(!cloud||!student)return;try{await cloud.collection("students").doc(student.mobile).set(student)}catch(e){console.log(e)}}
+async function cloudLoadAll(){if(!cloud)return;try{let snap=await cloud.collection("students").get();snap.forEach(d=>{db[d.id]=d.data()});save()}catch(e){console.log(e)}}
+const oldSave=save;save=function(){oldSave();if(me)cloudSave(me)};
+window.addEventListener("load",cloudLoadAll);
+</script></body></html>
